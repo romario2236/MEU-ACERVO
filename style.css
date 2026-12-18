@@ -540,3 +540,96 @@ body {
     .link-name-input, .link-url-input { flex: 100%; max-width: 100%; }
     .btn-remover-link { width: 100%; height: 40px; margin-top: 5px; }
 }
+
+/* ============================================================================
+   OTIMIZAÇÃO PARA TABLETS (Portrait & Landscape + Ecrãs Táteis)
+   ============================================================================ */
+
+/* Tablets em geral (até 1024px) */
+@media (max-width: 1024px) {
+    /* Empilha ou reduz a barra lateral para dar espaço real à grelha */
+    .layout-principal,
+    main,
+    .container-principal {
+        grid-template-columns: 240px 1fr;
+        gap: 16px;
+    }
+
+    /* Grelha de capas equilibrada em tablets */
+    .grid-mangas,
+    #grid-mangas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    /* Evita que o cabeçalho transborde horizontalmente */
+    header > div {
+        flex-wrap: wrap;
+        justify-content: space-between !important;
+    }
+
+    /* Menus flutuantes (como o seletor de temas) não saem da margem */
+    #theme-picker-menu {
+        right: 0;
+        max-width: calc(100vw - 32px);
+        flex-wrap: wrap;
+    }
+
+    /* Modais confortáveis em ecrãs médios */
+    .modal-conteudo,
+    .modal-form-conteudo {
+        width: min(92vw, 760px);
+        max-height: 88vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Tablets na vertical / ecrãs mais estreitos */
+@media (max-width: 820px) {
+    .layout-principal,
+    main,
+    .container-principal {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        position: static !important;
+        top: auto !important;
+    }
+
+    .grid-mangas,
+    #grid-mangas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+/* Dispositivos com toque principal (tablets sem rato físico) */
+@media (hover: none) and (pointer: coarse) {
+    button,
+    select,
+    input[type="text"],
+    .btn-acao {
+        min-height: 44px; /* Tamanho confortável para o dedo */
+    }
+
+    /* Em toque, o cartão de informações não depende apenas de hover acidental */
+    .cartao-poster:hover .card-flutuante {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .cartao-poster.ativo-touch .card-flutuante {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    /* Botões de capítulo mais fáceis de acertar com o dedo */
+    .card-flutuante button {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
