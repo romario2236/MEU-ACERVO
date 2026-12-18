@@ -1440,3 +1440,33 @@ window.atualizarDiario = async function() {
         window.mostrarToast("Erro ao guardar anotação.", "error");
     }
 };
+
+// Suporte de toque em tablets para o cartão flutuante
+if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    document.addEventListener('click', (e) => {
+        const cartao = e.target.closest('.cartao-poster');
+
+        // Clicou fora de qualquer cartão: fecha pré-visualizações abertas
+        if (!cartao) {
+            document.querySelectorAll('.cartao-poster.ativo-touch')
+                .forEach(el => el.classList.remove('ativo-touch'));
+            return;
+        }
+
+        // Se o utilizador carregou num botão interno (-, +, etc.), deixa seguir
+        if (e.target.closest('button')) return;
+
+        // Primeiro toque revela o cartão sobre a capa em vez de abrir logo o modal
+        if (!cartao.classList.contains('ativo-touch')) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            document.querySelectorAll('.cartao-poster.ativo-touch')
+                .forEach(el => {
+                    if (el !== cartao) el.classList.remove('ativo-touch');
+                });
+
+            cartao.classList.add('ativo-touch');
+        }
+    }, true);
+}
